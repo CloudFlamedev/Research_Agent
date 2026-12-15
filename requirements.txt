@@ -1,0 +1,7 @@
+langchain-core
+langchain-groq
+groq
+python-dotenv
+ddgs
+requests
+beautifulsoup4

@@ -15,7 +15,7 @@ from langchain_core.tools import tool
 
 
 MAX_HTML_BYTES = 1_500_000
-MAX_PAGE_TEXT_CHARS = 1_400
+MAX_PAGE_TEXT_CHARS = 6000
 CONNECT_TIMEOUT = 5
 READ_TIMEOUT = 8
 

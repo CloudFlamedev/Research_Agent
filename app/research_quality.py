@@ -163,7 +163,9 @@ def check_report_citations(report: str, known_source_ids: set[str]) -> dict[str,
     This checks citation IDs only. It does not prove that a cited page
     semantically supports the statement next to the citation.
     """
-    used_ids = set(re.findall(r"\[(S\d+)\]", report or ""))
+    used_ids: set[str] = set()
+    for group in re.findall(r"\[(S\d+(?:\s*[,;]\s*S\d+)*)\]", report or ""):
+        used_ids.update(re.findall(r"S\d+", group))
     unknown_ids = sorted(used_ids - known_source_ids)
     unused_ids = sorted(known_source_ids - used_ids)
     return {
